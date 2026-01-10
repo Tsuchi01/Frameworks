@@ -1,0 +1,6 @@
+sumdu\edu\ua\persistence\config\DbInitRunner.class
+sumdu\edu\ua\persistence\jdbc\Db.class
+sumdu\edu\ua\persistence\config\PersistenceConfig.class
+sumdu\edu\ua\persistence\jdbc\JdbcBookRepository.class
+sumdu\edu\ua\persistence\jdbc\JdbcCommentRepository.class
+sumdu\edu\ua\persistence\jdbc\DbInit.class

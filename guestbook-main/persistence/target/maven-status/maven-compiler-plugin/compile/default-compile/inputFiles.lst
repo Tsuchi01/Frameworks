@@ -1,0 +1,6 @@
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\config\PersistenceConfig.java
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\jdbc\Db.java
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\jdbc\JdbcBookRepository.java
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\jdbc\DbInit.java
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\jdbc\JdbcCommentRepository.java
+D:\Magistratura\Frameworks\Code\Lab 3\guestbook-main\persistence\src\main\java\sumdu\edu\ua\persistence\config\DbInitRunner.java
