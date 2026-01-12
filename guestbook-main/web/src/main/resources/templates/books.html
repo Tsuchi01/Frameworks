@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="#{title.books}">Books</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="page">
+    <div class="wrap">
+        <div class="card">
+            <h1 class="title" th:text="#{title.books}">Books</h1>
+
+            <div class="actions">
+                <a class="btn" th:href="@{/books/new}" th:text="#{label.addBook}">Add book</a>
+            </div>
+
+            <p class="empty" th:if="${#lists.isEmpty(books)}" th:text="#{label.noBooks}">No books</p>
+
+            <table class="table" th:unless="${#lists.isEmpty(books)}">
+                <thead>
+                <tr>
+                    <th th:text="#{label.title}">Title</th>
+                    <th th:text="#{label.author}">Author</th>
+                    <th th:text="#{label.year}">Year</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td>
+                        <a th:href="@{/comments(bookId=${book.id})}" th:text="${book.title}">Title</a>
+                    </td>
+                    <td th:text="${book.author}">Author</td>
+                    <td th:text="${book.pubYear}">Year</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

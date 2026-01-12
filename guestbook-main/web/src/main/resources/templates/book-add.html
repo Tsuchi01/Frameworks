@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="#{title.addBook}">Add book</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="page">
+    <div class="wrap">
+        <div class="card">
+            <h1 class="title" th:text="#{title.addBook}">Add book</h1>
+
+            <form class="form" th:action="@{/books}" method="post" th:object="${bookForm}">
+                <div class="field">
+                    <label class="label" for="title" th:text="#{label.title}">Title</label>
+                    <input class="input" id="title" type="text" th:field="*{title}"/>
+                </div>
+                <div class="field">
+                    <label class="label" for="author" th:text="#{label.author}">Author</label>
+                    <input class="input" id="author" type="text" th:field="*{author}"/>
+                </div>
+                <div class="field">
+                    <label class="label" for="pubYear" th:text="#{label.year}">Year</label>
+                    <input class="input" id="pubYear" type="number" th:field="*{pubYear}"/>
+                </div>
+                <div class="actions">
+                    <button class="btn" type="submit" th:text="#{label.addBook}">Add</button>
+                    <a class="btn btn-ghost" th:href="@{/books}" th:text="#{title.books}">Books</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

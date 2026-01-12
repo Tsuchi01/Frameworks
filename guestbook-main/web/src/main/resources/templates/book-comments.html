@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="#{label.comments}">Comments</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="page">
+    <div class="wrap">
+        <div class="card">
+            <h1 class="title" th:text="#{label.comments}">Comments</h1>
+
+            <section class="info">
+                <div>
+                    <strong th:text="#{label.title}">Title</strong>:
+                    <span th:text="${book.title}">Title</span>
+                </div>
+                <div>
+                    <strong th:text="#{label.author}">Author</strong>:
+                    <span th:text="${book.author}">Author</span>
+                </div>
+                <div>
+                    <strong th:text="#{label.year}">Year</strong>:
+                    <span th:text="${book.pubYear}">Year</span>
+                </div>
+            </section>
+
+            <div th:if="${#lists.isEmpty(comments)}" class="empty" th:text="#{label.noBooks}">No comments</div>
+
+            <div th:each="comment : ${comments}" class="comment">
+                <div class="comment-meta" th:text="${comment.author}">Author</div>
+                <div th:text="${comment.text}">Text</div>
+                <form class="actions" th:action="@{/comments/delete}" method="post">
+                    <input type="hidden" name="bookId" th:value="${book.id}"/>
+                    <input type="hidden" name="commentId" th:value="${comment.id}"/>
+                    <input type="hidden" name="createdAt" th:value="${comment.createdAt}"/>
+                    <button class="btn btn-ghost" type="submit" th:text="#{label.delete}">Delete</button>
+                </form>
+            </div>
+
+            <h2 class="title" th:text="#{label.addComment}">Add comment</h2>
+            <form class="form" th:action="@{/comments}" method="post" th:object="${commentForm}">
+                <input type="hidden" th:field="*{bookId}"/>
+                <div class="field">
+                    <label class="label" for="author" th:text="#{label.author}">Author</label>
+                    <input class="input" id="author" type="text" th:field="*{author}"/>
+                </div>
+                <div class="field">
+                    <label class="label" for="text" th:text="#{label.comments}">Comment</label>
+                    <textarea class="input" id="text" th:field="*{text}" rows="4"></textarea>
+                </div>
+                <div class="actions">
+                    <button class="btn" type="submit" th:text="#{label.addComment}">Add comment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
